@@ -1,5 +1,9 @@
 # Particle Simulation Engine
 
+![C++23](https://img.shields.io/badge/C%2B%2B-23-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Build](https://img.shields.io/badge/Build-Meson-blueviolet)
+
 A 3D particle simulation engine written in modern C++.
 
 ## Features
