@@ -8,7 +8,7 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Build](https://img.shields.io/badge/Build-Meson-blueviolet)
 
-A 3D particle simulation engine written in modern C++.
+A 3D particle simulation engine written in modern C++. Currently we only support Raylib as a graphics API and still no multithreading. This is still a project in development.
 
 ## Features
 
