@@ -2,7 +2,7 @@
   <img src="assets/particle-sim-logo.svg " width="180">
 </p>
 
-# Particle Simulation Engine
+# Particle Simulation Engine (v.0.1.0)
 
 ![C++23](https://img.shields.io/badge/C%2B%2B-23-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
