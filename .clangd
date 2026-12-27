@@ -1,0 +1,10 @@
+CompileFlags:
+  CompilationDatabase: build-debug
+  Add:
+    - -std=c++23
+    - -stdlib=libc++
+    - -Wall
+    - -Wextra
+    - -Wpedantic
+    - -Wconversion
+    - -Wshadow

@@ -1,0 +1,36 @@
+# Meson / Ninja build directories
+/build/
+/build-*/
+/meson-private/
+/meson-logs/
+/meson-info/
+
+# Compiled binaries and libraries
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+
+# Debug symbols and profiling
+*.pdb
+*.dSYM/
+*.profraw
+*.profdata
+*.gcda
+*.gcno
+
+# IDE / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating system
+.DS_Store
+Thumbs.db
+
