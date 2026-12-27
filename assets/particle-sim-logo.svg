@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="particle-art" viewBox="0 0 384 384" role="img" aria-labelledby="title desc" width="384" height="384">
+  <title id="title">C++ particle simulation logo</title>
+  <desc id="desc">Three shaded orange spheres bounce inside a softly lit black square.</desc>
+  <defs>
+    <linearGradient id="particle-rim" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#695446"/>
+      <stop offset=".27" stop-color="#282220"/>
+      <stop offset=".68" stop-color="#171314"/>
+      <stop offset="1" stop-color="#4d2a1a"/>
+    </linearGradient>
+    <radialGradient id="particle-light" cx=".19" cy="0" r=".87" gradientTransform="matrix(1 0 0 .84 0 0)">
+      <stop stop-color="#35302d"/>
+      <stop offset=".40" stop-color="#1b1818"/>
+      <stop offset="1" stop-color="#080809"/>
+    </radialGradient>
+    <radialGradient id="particle-reflection" cx=".91" cy="1" r=".6">
+      <stop stop-color="#6e3016" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#431c0d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="particle-orange" cx=".31" cy=".25" r=".78">
+      <stop stop-color="#ffe3ac"/>
+      <stop offset=".22" stop-color="#ffb45c"/>
+      <stop offset=".50" stop-color="#ff7a21"/>
+      <stop offset=".78" stop-color="#c53b0b"/>
+      <stop offset=".94" stop-color="#78220e"/>
+      <stop offset="1" stop-color="#9e3619"/>
+    </radialGradient>
+    <radialGradient id="particle-halo">
+      <stop offset=".60" stop-color="#ff7528" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ff7528" stop-opacity="0"/>
+    </radialGradient>
+    <g id="particle-sphere">
+      <circle r="1.42" fill="url(#particle-halo)"/>
+      <circle r="1" fill="url(#particle-orange)"/>
+    </g>
+  </defs>
+  <style>
+    .particle-art .travel-x { animation: particle-travel-x 6s linear infinite alternate; }
+    .particle-art .travel-y { animation: particle-travel-y 6s linear infinite alternate; }
+    .particle-art .travel-x, .particle-art .travel-y {
+      animation-delay: var(--phase);
+      animation-play-state: var(--particle-play, running);
+    }
+    @keyframes particle-travel-x {
+      from { transform: translateX(var(--near)); }
+      to { transform: translateX(var(--far)); }
+    }
+    @keyframes particle-travel-y {
+      from { transform: translateY(var(--near)); }
+      to { transform: translateY(var(--far)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .particle-art .travel-x, .particle-art .travel-y { animation: none; }
+    }
+  </style>
+  <rect width="384" height="384" rx="25" fill="#080809"/>
+  <rect x="1" y="1" width="382" height="382" rx="24" fill="url(#particle-rim)"/>
+  <rect x="3" y="3" width="378" height="378" rx="22" fill="url(#particle-light)"/>
+  <rect x="3" y="3" width="378" height="378" rx="22" fill="url(#particle-reflection)"/>
+  <rect x="19.5" y="19.5" width="345" height="345" rx="8" fill="none" stroke="url(#particle-rim)"/>
+  <g style="--near:70px;--far:314px">
+    <g class="travel-x" style="--phase:-1.8s" transform="translate(143.2 0)">
+      <g class="travel-y" style="--phase:-10.8s" transform="translate(0 118.8)">
+        <use href="#particle-sphere" transform="scale(50)"/>
+      </g>
+    </g>
+  </g>
+  <g style="--near:55px;--far:329px">
+    <g class="travel-x" style="--phase:-5.8s" transform="translate(319.87 0)">
+      <g class="travel-y" style="--phase:-2.8s" transform="translate(0 182.87)">
+        <use href="#particle-sphere" transform="scale(35)"/>
+      </g>
+    </g>
+  </g>
+  <g style="--near:44px;--far:340px">
+    <g class="travel-x" style="--phase:-9.8s" transform="translate(152.53 0)">
+      <g class="travel-y" style="--phase:-6.8s" transform="translate(0 300.53)">
+        <use href="#particle-sphere" transform="scale(24)"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/particle-sim-logo.svg " width="180">
+</p>
+
 # Particle Simulation Engine
 
 ![C++23](https://img.shields.io/badge/C%2B%2B-23-blue)
