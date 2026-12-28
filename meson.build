@@ -71,6 +71,20 @@ test_spatial = executable(
 
 test('spatial-hashing', test_spatial, suite: 'physics')
 
+# Impulse solver test
+test_impulse = executable(
+  'test_impulse_solver',
+  [
+    'tests/test_impulse_solver.cpp',
+    'src/physics/impulse.cpp',
+    'src/core/particle_system.cpp',
+  ],
+  include_directories: inc,
+  dependencies: [glm, gtest_main],
+)
+
+test('impulse-solver', test_impulse, suite: 'physics')
+
 # Linux dependencies
 x11 = cpp.find_library('X11', required: true)
 gl = cpp.find_library('GL', required: true)
