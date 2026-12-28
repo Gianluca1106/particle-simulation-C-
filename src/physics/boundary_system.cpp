@@ -17,47 +17,20 @@ void phy::BoundarySystem::resolve(core::ParticleSystem &sistema,
 
     // controllo che la posizione sia sempre dentro il dominio
     // asse x
-    if (position.x < min.x + r) {
-      position.x = min.x + r;
+    // REFACTORING
+    for (int j{}; j < 3; ++j) {
+      if (position[j] < min[j] + r) {
+        position[j] = min[j] + r;
 
-      if (velocity.x < 0.0f) {
-        velocity.x = -e * velocity.x;
-      }
-    } else if (position.x > max.x - r) {
-      position.x = max.x - r;
+        if (velocity[j] < 0.0f) {
+          velocity[j] = -e * velocity[j];
+        }
+      } else if (position[j] > max[j] - r) {
+        position[j] = max[j] - r;
 
-      if (velocity.x > 0.0f) {
-        velocity.x = -e * velocity.x;
-      }
-    }
-
-    // asse y
-    if (position.y < min.y + r) {
-      position.y = min.y + r;
-
-      if (velocity.y < 0.0f) {
-        velocity.y = -e * velocity.y;
-      }
-    } else if (position.y > max.y - r) {
-      position.y = max.y - r;
-
-      if (velocity.y > 0.0f) {
-        velocity.y = -e * velocity.y;
-      }
-    }
-
-    // asse z
-    if (position.z < min.z + r) {
-      position.z = min.z + r;
-
-      if (velocity.z < 0.0f) {
-        velocity.z = -e * velocity.z;
-      }
-    } else if (position.z > max.z - r) {
-      position.z = max.z - r;
-
-      if (velocity.z > 0.0f) {
-        velocity.z = -e * velocity.z;
+        if (velocity[j] > 0.0f) {
+          velocity[j] = -e * velocity[j];
+        }
       }
     }
 
