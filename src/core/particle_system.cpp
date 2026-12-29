@@ -80,4 +80,6 @@ void core::ParticleSystem::reserve(std::size_t capacity) {
 
 std::size_t core::ParticleSystem::capacity() const { return pos_x.capacity(); }
 
+bool core::ParticleSystem::empty() const { return pos_x.empty(); }
+
 std::size_t core::ParticleSystem::size() const { return pos_x.size(); }

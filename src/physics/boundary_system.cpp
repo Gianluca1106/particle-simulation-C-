@@ -16,7 +16,6 @@ void phy::BoundarySystem::resolve(core::ParticleSystem &sistema,
     float r{sistema.get_radius(i)};
 
     // controllo che la posizione sia sempre dentro il dominio
-    // asse x
     // REFACTORING
     for (int j{}; j < 3; ++j) {
       if (position[j] < min[j] + r) {

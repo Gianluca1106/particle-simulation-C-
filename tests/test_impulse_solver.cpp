@@ -37,7 +37,8 @@ TEST_F(ImpulseSolverTest, ElasticCollisionEqualMasses) {
 
   std::vector<phy::Contact> contacts{make_contact(0, 1, {1.0f, 0.0f, 0.0f})};
 
-  solver.resolve(particles, contacts, 1.0f);
+  solver.resolve_velocity(particles, contacts, 1.0f);
+  solver.resolve_position(particles, contacts);
 
   expect_vec3_near(particles.get_velocity(0), {0.0f, 0.0f, 0.0f});
   expect_vec3_near(particles.get_velocity(1), {2.0f, 0.0f, 0.0f});
@@ -49,7 +50,8 @@ TEST_F(ImpulseSolverTest, InelasticCollision) {
 
   std::vector<phy::Contact> contacts{make_contact(0, 1, {1.0f, 0.0f, 0.0f})};
 
-  solver.resolve(particles, contacts, 0.0f);
+  solver.resolve_velocity(particles, contacts, 0.0f);
+  solver.resolve_position(particles, contacts);
 
   expect_vec3_near(particles.get_velocity(0), {1.0f, 0.0f, 0.0f});
   expect_vec3_near(particles.get_velocity(1), {1.0f, 0.0f, 0.0f});
@@ -61,7 +63,8 @@ TEST_F(ImpulseSolverTest, DifferentMasses) {
 
   std::vector<phy::Contact> contacts{make_contact(0, 1, {1.0f, 0.0f, 0.0f})};
 
-  solver.resolve(particles, contacts, 1.0f);
+  solver.resolve_velocity(particles, contacts, 1.0f);
+  solver.resolve_position(particles, contacts);
 
   expect_vec3_near(particles.get_velocity(0), {2.0f / 3.0f, 0.0f, 0.0f});
   expect_vec3_near(particles.get_velocity(1), {8.0f / 3.0f, 0.0f, 0.0f});
@@ -79,7 +82,8 @@ TEST_F(ImpulseSolverTest, SeparatingParticles) {
 
   std::vector<phy::Contact> contacts{make_contact(0, 1, {1.0f, 0.0f, 0.0f})};
 
-  solver.resolve(particles, contacts, 1.0f);
+  solver.resolve_velocity(particles, contacts, 1.0f);
+  solver.resolve_position(particles, contacts);
 
   expect_vec3_near(particles.get_velocity(0), {0.0f, 0.0f, 0.0f});
   expect_vec3_near(particles.get_velocity(1), {1.0f, 0.0f, 0.0f});
@@ -91,7 +95,8 @@ TEST_F(ImpulseSolverTest, TangentialVelocity) {
 
   std::vector<phy::Contact> contacts{make_contact(0, 1, {1.0f, 0.0f, 0.0f})};
 
-  solver.resolve(particles, contacts, 1.0f);
+  solver.resolve_velocity(particles, contacts, 1.0f);
+  solver.resolve_position(particles, contacts);
 
   expect_vec3_near(particles.get_velocity(0), {0.0f, 2.0f, 0.0f});
   expect_vec3_near(particles.get_velocity(1), {0.0f, 0.0f, 0.0f});
@@ -106,7 +111,8 @@ TEST_F(ImpulseSolverTest, EmptyContacts) {
 
   const std::vector<phy::Contact> contacts{};
 
-  solver.resolve(particles, contacts, 1.0f);
+  solver.resolve_velocity(particles, contacts, 1.0f);
+  solver.resolve_position(particles, contacts);
 
   expect_vec3_near(particles.get_velocity(0), initial_a);
   expect_vec3_near(particles.get_velocity(1), initial_b);
@@ -122,7 +128,8 @@ TEST_F(ImpulseSolverTest, MultipleContacts) {
   std::vector<phy::Contact> contacts{make_contact(0, 1, {1.0f, 0.0f, 0.0f}),
                                      make_contact(2, 3, {1.0f, 0.0f, 0.0f})};
 
-  solver.resolve(particles, contacts, 1.0f);
+  solver.resolve_velocity(particles, contacts, 1.0f);
+  solver.resolve_position(particles, contacts);
 
   expect_vec3_near(particles.get_velocity(0), {0.0f, 0.0f, 0.0f});
   expect_vec3_near(particles.get_velocity(1), {2.0f, 0.0f, 0.0f});

@@ -8,8 +8,10 @@
 namespace phy {
 class impulseSolver {
 public:
-  void resolve(core::ParticleSystem &sistema,
-               const std::vector<phy::Contact> &contatto,
-               float restitution) const;
+  void resolve_velocity(core::ParticleSystem &sistema,
+                        const std::vector<phy::Contact> &contatto,
+                        float restitution) const;
+  void resolve_position(core::ParticleSystem &sistema,
+                        const std::vector<phy::Contact> &contatto) const;
 };
 } // namespace phy

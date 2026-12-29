@@ -39,21 +39,62 @@ A 3D particle simulation engine written in modern C++. Currently we only support
 - raylib
 - GoogleTest
 
-## Build
+### Dependencies and Build System
 
-### Debug
+This project uses **Conan 2** for dependency management and **Meson** with **Ninja** as its build system.
+
+External dependencies:
+
+- [GLM](https://github.com/g-truc/glm) — 3D mathematics.
+- [raylib](https://www.raylib.com/) — rendering and visualization.
+- [GoogleTest](https://github.com/google/googletest) — unit testing.
+
+#### Prerequisites
+
+- A C++23-compatible compiler.
+- Python 3.14.
+- Conan 2.
+- Meson.
+- Ninja.
+
+#### Build
+
+Install the dependencies:
+
+```bash
+conan install . -of build-debug/conan --build=missing -s:h build_type=Debug
+```
+
+Configure the project:
+
+```bash
+meson setup build-debug \
+    --native-file build-debug/conan/conan_meson_native.ini
+```
+
+Compile:
+
+```bash
+meson compile -C build-debug
+```
+
+Run the tests:
+
+```bash
+meson test -C build-debug --print-errorlogs
+```
+
+Conan resolves and provides the external dependencies, while Meson manages project configuration and compilation. Ninja executes the build.
+
+## Debug
 
 meson setup build-debug --native-file=native-clang.ini --buildtype=debug
 meson compile -C build-debug
 
-### Release
+## Release
 
 meson setup build-release --native-file=native-clang.ini --buildtype=release
 meson compile -C build-release
-
-## Tests
-
-meson test -C build-debug --print-errorlogs
 
 ## License
 

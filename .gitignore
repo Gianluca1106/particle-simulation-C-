@@ -1,6 +1,8 @@
 # Meson / Ninja build directories
 /build/
 /build-*/
+/.conan/
+/__pycache__/
 /meson-private/
 /meson-logs/
 /meson-info/
@@ -14,6 +16,7 @@
 *.dll
 *.dylib
 *.exe
+*.pyc
 
 # Debug symbols and profiling
 *.pdb

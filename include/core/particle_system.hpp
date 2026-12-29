@@ -1,7 +1,7 @@
 #pragma once
+#include <core/particle.hpp>
 #include <cstddef>
 #include <glm/ext/vector_float3.hpp>
-#include <core/particle.hpp>
 #include <vector>
 
 namespace core {
@@ -33,6 +33,8 @@ public:
   void reserve(std::size_t capacity);
 
   std::size_t capacity() const;
+
+  bool empty() const;
 
   std::size_t size() const;
 };
