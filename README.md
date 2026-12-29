@@ -91,12 +91,14 @@ Conan resolves and provides the external dependencies, while Meson manages proje
 ```bash
 meson setup build-debug --native-file=native-clang.ini --buildtype=debug
 meson compile -C build-debug
+```
 
 ## Release
 
 ```bash
 meson setup build-release --native-file=native-clang.ini --buildtype=release
 meson compile -C build-release
+```
 
 ## License
 
