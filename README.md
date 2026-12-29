@@ -39,7 +39,7 @@ A 3D particle simulation engine written in modern C++. Currently we only support
 - raylib
 - GoogleTest
 
-### Dependencies and Build System
+## Dependencies and Build System
 
 This project uses **Conan 2** for dependency management and **Meson** with **Ninja** as its build system.
 
@@ -49,7 +49,7 @@ External dependencies:
 - [raylib](https://www.raylib.com/) — rendering and visualization.
 - [GoogleTest](https://github.com/google/googletest) — unit testing.
 
-#### Prerequisites
+### Prerequisites
 
 - A C++23-compatible compiler.
 - Python 3.14.
@@ -57,7 +57,7 @@ External dependencies:
 - Meson.
 - Ninja.
 
-#### Build
+### Build
 
 Install the dependencies:
 
